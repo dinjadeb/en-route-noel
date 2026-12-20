@@ -2,8 +2,8 @@
 
 Jeu-questionnaire des Fêtes à jouer en famille sur un seul téléphone (1 à 4 joueurs).
 
-- 157 questions (Noël, à table, cinéma, musique, hiver, culture générale), à choix multiples ou à réponse libre
-- 3 niveaux : facile (1 pt, ~10 %), moyenne (3 pts, ~80 %), avancée (5 pts, ~10 %)
+- 217 questions (Noël, à table, cinéma, musique, hiver, hockey et Canadiens, sports d'hiver, neige, culture générale), à choix multiples ou à réponse libre
+- 3 niveaux : facile (1 pt, ~15 %), moyenne (3 pts, ~75 %), avancée (5 pts, ~10 %)
 - On touche la pastille du joueur qui a trouvé en premier ; premier rendu au pointage choisi (15, 30 ou 50) gagne
 - Clochettes, buzzer et musique de fond synthétisés dans le navigateur (airs du domaine public)
 

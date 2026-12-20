@@ -262,7 +262,7 @@ let S = { screen: 'home', players: [], goal: 30, deck: [], pos: 0, cur: null, re
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const load = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.players) S = Object.assign(S, d); } catch (e) {} };
 
-// Paquet : ~10 % faciles, ~80 % moyennes, ~10 % avancées, sans répéter les questions déjà vues
+// Paquet : ~15 % faciles, ~75 % moyennes, ~10 % avancées, sans répéter les questions déjà vues
 function buildDeck() {
   let pool = Q.map((q, i) => i).filter(i => !S.seen.includes(i));
   if (pool.length < 30) { S.seen = []; pool = Q.map((q, i) => i); }
@@ -270,7 +270,7 @@ function buildDeck() {
   const e = by(1), m = by(3), h = by(5), deck = [];
   while (e.length || m.length || h.length) {
     const r = Math.random();
-    const src = r < .1 && e.length ? e : r > .9 && h.length ? h : m.length ? m : (e.length ? e : h);
+    const src = r < .15 && e.length ? e : r > .9 && h.length ? h : m.length ? m : (e.length ? e : h);
     deck.push(src.shift());
   }
   return deck;
