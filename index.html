@@ -201,6 +201,8 @@ dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(
 dialog::backdrop{background:rgba(3,12,10,.7);backdrop-filter:blur(4px)}
 dialog .card{margin:0;background:#0d2f28}
 dialog p{color:var(--mute);margin:0 0 6px}
+#dlg .card{width:min(340px,86vw)}
+#dlg .row button{flex:1 1 0;min-width:0;min-height:48px;padding:0 14px;display:grid;place-items:center;white-space:nowrap}
 @media(max-height:700px){.who{display:none}.verdict button{min-height:50px}.q{padding:12px}.meta{margin-bottom:6px}.choices{margin-top:10px;gap:6px}.road{padding:6px 10px}.lane{font-size:13px}.track{height:18px}.car{width:30px;height:16px}.q h2{font-size:clamp(18px,4.9vw,22px)}.choices div{min-height:42px;font-size:15px}.pill{min-height:48px}.pill i{width:36px;height:36px;font-size:16px}.top .ghost,.snd button{height:36px;min-height:36px}}
 @media(max-height:670px){.top{margin-bottom:6px}.q{margin-top:6px}.after{margin-top:6px}.pills{gap:6px}.choices div{min-height:40px;padding:5px 8px;font-size:14px}.choices div b{width:22px;height:22px}}
 @media(max-height:620px){.qnum{display:none}.turn{font-size:14px}.verdict button{min-height:44px;font-size:15px}.meta .chip{font-size:12px;padding:3px 8px}.road.duo .lane{font-size:12px}.road{gap:3px 12px}.q h2{font-size:17px}.meta{font-size:12px}.choices div{min-height:36px;font-size:13px}.pill{min-height:42px}.pill i{width:32px;height:32px}.after .ghost,.next{min-height:42px}.reveal{min-height:40px;margin-top:8px}.ans{padding:8px 10px;margin-top:8px}.ans strong{font-size:16px}}
