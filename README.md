@@ -2,7 +2,7 @@
 
 Jeu-questionnaire des Fêtes à jouer en famille sur un seul téléphone (1 à 8 joueurs, avec une roue pour décider qui commence).
 
-- 217 questions (Noël, à table, cinéma, musique, hiver, hockey et Canadiens, sports d'hiver, neige, culture générale), à choix multiples ou à réponse libre
+- 252 questions (Noël, à table, cinéma, musique, hiver, hockey et Canadiens, sports d'hiver, neige, chevaux, plomberie en hiver, culture générale), à choix multiples ou à réponse libre
 - 3 niveaux : facile (1 pt, ~15 %), moyenne (3 pts, ~75 %), avancée (5 pts, ~10 %)
 - Une roue choisit qui commence ; chacun répond à son tour (bonne ou mauvaise réponse)
 - Après chaque tour complet : une question pour tous, à choix de réponse, où chaque joueur qui a la bonne réponse marque les points
