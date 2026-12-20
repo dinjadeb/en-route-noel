@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>En route pour fêter Noël</title>
-<meta name="claude:search" content="Jeu-questionnaire de Noël en famille pour 1 à 4 joueurs, joué sur un seul téléphone. On entre les noms, on lit des questions de culture générale et de Noël à choix multiples ou à réponse libre, puis on touche la pastille du joueur qui a trouvé pour lui donner 1, 3 ou 5 points selon la difficulté. Look givré et épuré, vert sapin, rouge et bleu glacé, avec une illustration d'une famille en VUS noir sur l'autoroute enneigée. Genre quiz, trivia, jeu de société des Fêtes.">
+<meta name="claude:search" content="Jeu-questionnaire de Noël en famille pour 1 à 8 joueurs, joué sur un seul téléphone. On entre les noms, on lit des questions de culture générale et de Noël à choix multiples ou à réponse libre, une roue choisit qui commence, chacun répond à son tour, puis une question pour tous à choix multiples donne les points à chaque joueur qui a la bonne réponse (1, 3 ou 5 points selon la difficulté). Look givré et épuré, vert sapin, rouge et bleu glacé, avec une illustration d'une famille en VUS noir sur l'autoroute enneigée. Genre quiz, trivia, jeu de société des Fêtes.">
 <meta name="description" content="Le jeu-questionnaire des Fêtes à jouer en famille sur un seul téléphone.">
 <meta name="theme-color" content="#08201b">
 <meta property="og:title" content="En route pour fêter Noël">
@@ -19,7 +19,7 @@
   --bg:#08201b;--bg2:#0d2f28;--ink:#eef8fb;--mute:#a9c6cc;
   --ice:#d7f0f7;--glass:rgba(215,240,247,.08);--line:rgba(215,240,247,.18);
   --red:#e2324a;--gold:#f2c46b;
-  --p0:#e2324a;--p1:#6cc6e8;--p2:#f2c46b;--p3:#5fd39a;
+  --p0:#e2324a;--p1:#6cc6e8;--p2:#f2c46b;--p3:#5fd39a;--p4:#ff8fb8;--p5:#ff9f45;--p6:#b9a2ff;--p7:#eef4f6;
   --r:22px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -56,6 +56,21 @@ h1,h2,h3{line-height:1.05;margin:0}
 .field i{position:absolute;left:12px;top:50%;width:12px;height:12px;border-radius:50%;transform:translateY(-50%);background:var(--c)}
 .field input{width:100%;height:50px;padding:0 12px 0 32px;border-radius:14px;border:1px solid var(--line);background:rgba(5,21,18,.55);font-size:16px}
 .field input::placeholder{color:#7f9ea4}
+.field.x input{padding-right:44px}
+.field .rm{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:22px;line-height:1}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:10px;border:1px dashed var(--line);border-radius:14px;background:transparent;color:var(--ice);font-weight:600;font-size:15px}
+.add span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ice);color:#08201b;font-size:20px;font-weight:700;line-height:1}
+.add[hidden]{display:none}
+/* Roue */
+#wheel{position:fixed;inset:0;z-index:8;display:none;place-items:center;padding:20px;background:rgba(3,14,12,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#wheel.on{display:grid;animation:in .3s ease}
+.wbox{width:min(400px,100%);text-align:center}
+.wbox h2{font-size:clamp(24px,7vw,32px);font-weight:800;margin-bottom:14px}
+.wwrap{position:relative;width:min(320px,78vw,52vh);aspect-ratio:1;margin:0 auto}
+.wwrap svg{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+.wwrap .wptr{width:30px;height:36px;position:absolute;left:50%;top:-10px;transform:translateX(-50%);z-index:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.wres{min-height:1.3em;margin:16px 0 6px;font-size:22px;font-weight:800}
+.wbox .cta{margin-top:10px}
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg button{flex:1 1 0;min-height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(5,21,18,.45);font-weight:600;padding:6px 8px;line-height:1.15}
 .seg button small{display:block;font-weight:400;color:var(--mute);font-size:13px}
@@ -69,6 +84,7 @@ h1,h2,h3{line-height:1.05;margin:0}
   box-shadow:0 12px 30px -10px rgba(226,50,74,.7),inset 0 1px 0 rgba(255,255,255,.25)}
 .cta:disabled{opacity:.45}
 .ghost{min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:rgba(5,21,18,.45);font-weight:600}
+.rules{margin:12px 0 0;font-size:14px;color:var(--mute)}.rules b{color:var(--gold);font-weight:600}
 .err{color:#ffb3bd;font-size:14px;margin:8px 0 0;min-height:1em}
 .share{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
 .qr{width:128px;height:128px;border-radius:14px;background:#fff;padding:6px;display:block}
@@ -91,6 +107,7 @@ h1,h2,h3{line-height:1.05;margin:0}
 .road{padding:8px 12px;display:grid;gap:5px 14px}
 .road.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
 .road.duo .lane{grid-template-columns:minmax(0,1fr) 26px;grid-template-areas:'n s' 't t';gap:2px 6px}
+.road.many{gap:4px 12px}.road.many .lane{grid-template-columns:minmax(0,54px) minmax(0,1fr) 24px;grid-template-areas:'n t s';gap:6px}.road.many .lane{font-size:12px}.road.many .track{height:14px}.road.many .car{width:24px;height:13px}.road.many .lane output{font-size:14px}
 .road.duo .lane span{grid-area:n}.road.duo .lane output{grid-area:s}.road.duo .track{grid-area:t}
 .lane{display:grid;grid-template-columns:64px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:14px}
 .lane span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
@@ -116,12 +133,28 @@ h1,h2,h3{line-height:1.05;margin:0}
 .revealed .reveal{display:none}
 .who{margin:8px 0 6px;font-size:14px;color:var(--mute);text-align:center}
 .pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pills.n1{grid-template-columns:minmax(0,1fr)}.pills.n3 .pill:last-child{grid-column:1/-1}
+.pills.many{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pills.n7,.pills.n8{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pills.many .pill{flex-direction:column;justify-content:center;gap:3px;min-height:62px;border-radius:18px;padding:5px 4px}
+.pills.many .pill i{width:32px;height:32px;font-size:15px}.pills.many .pill span{font-size:12px;max-width:100%}
 .pill{position:relative;min-height:52px;border-radius:99px;border:2px solid var(--c);background:rgba(5,21,18,.55);display:flex;align-items:center;gap:10px;padding:4px 12px 4px 4px;font-weight:700;transition:transform .15s,background .2s}
 .pill:active{transform:scale(.96)}
 .pill i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:#08201b;font-style:normal;font-size:18px;font-weight:800}
 .pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
 .pill.win{background:var(--c);color:#08201b}.pill.win i{background:#08201b;color:var(--c)}
 .pill:disabled:not(.win){opacity:.35}
+.pill[aria-pressed=true]{background:var(--c);color:#08201b}.pill[aria-pressed=true] i{background:#08201b;color:var(--c)}
+.pill[aria-pressed=true] i::after{content:"✓"}.pill[aria-pressed=true] i b{display:none}
+.verdict{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.verdict button{min-height:56px;border-radius:16px;font-weight:700;font-size:16px;line-height:1.15;padding:6px 10px}
+.verdict .yes{border:0;background:var(--c);color:#08201b}
+.verdict .no{border:1px solid var(--line);background:rgba(5,21,18,.55)}
+.verdict button small{display:block;font-size:13px;font-weight:600;opacity:.75}
+.verdict.done button:not(.picked){opacity:.3}.verdict.done button{pointer-events:none}
+.turn{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--ink)}
+.qnum{margin:0 0 6px;font-size:13px;color:var(--mute)}
+.turn i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+.turn.all{color:var(--gold)}.turn.all i{background:var(--gold)}
+.turn small{display:none}
 .after{display:flex;gap:8px;margin-top:8px}
 .after .ghost{min-height:48px;padding:0 10px;font-size:15px}
 .after .ghost{flex:1}
@@ -146,9 +179,9 @@ dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(
 dialog::backdrop{background:rgba(3,12,10,.7);backdrop-filter:blur(4px)}
 dialog .card{margin:0;background:#0d2f28}
 dialog p{color:var(--mute);margin:0 0 6px}
-@media(max-height:700px){.who{display:none}.q{padding:12px}.meta{margin-bottom:6px}.choices{margin-top:10px;gap:6px}.road{padding:6px 10px}.lane{font-size:13px}.track{height:18px}.car{width:30px;height:16px}.q h2{font-size:clamp(18px,4.9vw,22px)}.choices div{min-height:42px;font-size:15px}.pill{min-height:48px}.pill i{width:36px;height:36px;font-size:16px}.top .ghost,.snd button{height:36px;min-height:36px}}
+@media(max-height:700px){.who{display:none}.verdict button{min-height:50px}.q{padding:12px}.meta{margin-bottom:6px}.choices{margin-top:10px;gap:6px}.road{padding:6px 10px}.lane{font-size:13px}.track{height:18px}.car{width:30px;height:16px}.q h2{font-size:clamp(18px,4.9vw,22px)}.choices div{min-height:42px;font-size:15px}.pill{min-height:48px}.pill i{width:36px;height:36px;font-size:16px}.top .ghost,.snd button{height:36px;min-height:36px}}
 @media(max-height:670px){.top{margin-bottom:6px}.q{margin-top:6px}.after{margin-top:6px}.pills{gap:6px}.choices div{min-height:40px;padding:5px 8px;font-size:14px}.choices div b{width:22px;height:22px}}
-@media(max-height:620px){.road.duo .lane{font-size:12px}.road{gap:3px 12px}.q h2{font-size:17px}.meta{font-size:12px}.choices div{min-height:36px;font-size:13px}.pill{min-height:42px}.pill i{width:32px;height:32px}.after .ghost,.next{min-height:42px}.reveal{min-height:40px;margin-top:8px}.ans{padding:8px 10px;margin-top:8px}.ans strong{font-size:16px}}
+@media(max-height:620px){.qnum{display:none}.turn{font-size:14px}.verdict button{min-height:44px;font-size:15px}.meta .chip{font-size:12px;padding:3px 8px}.road.duo .lane{font-size:12px}.road{gap:3px 12px}.q h2{font-size:17px}.meta{font-size:12px}.choices div{min-height:36px;font-size:13px}.pill{min-height:42px}.pill i{width:32px;height:32px}.after .ghost,.next{min-height:42px}.reveal{min-height:40px;margin-top:8px}.ans{padding:8px 10px;margin-top:8px}.ans strong{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -166,12 +199,8 @@ dialog p{color:var(--mute);margin:0 0 6px}
 
   <form id="setup" class="card glass" novalidate>
     <h2>Qui embarque?</h2>
-    <div class="names">
-      <label class="field" style="--c:var(--p0)"><i></i><input id="n0" maxlength="14" placeholder="Joueur 1" autocomplete="off" aria-label="Nom du joueur 1"></label>
-      <label class="field" style="--c:var(--p1)"><i></i><input id="n1" maxlength="14" placeholder="Joueur 2" autocomplete="off" aria-label="Nom du joueur 2"></label>
-      <label class="field" style="--c:var(--p2)"><i></i><input id="n2" maxlength="14" placeholder="Joueur 3" autocomplete="off" aria-label="Nom du joueur 3"></label>
-      <label class="field" style="--c:var(--p3)"><i></i><input id="n3" maxlength="14" placeholder="Joueur 4" autocomplete="off" aria-label="Nom du joueur 4"></label>
-    </div>
+    <div class="names" id="names"></div>
+    <button class="add" type="button" id="addP"><span aria-hidden="true">+</span>Ajouter un joueur</button>
     <h2 style="margin-top:18px">Destination</h2>
     <div class="seg" id="goal" role="group" aria-label="Pointage à atteindre">
       <button type="button" data-v="15" aria-pressed="false">15 pts<small>Petit trajet</small></button>
@@ -183,6 +212,7 @@ dialog p{color:var(--mute);margin:0 0 6px}
       <span class="chip d3"><b>3</b>Moyenne</span>
       <span class="chip d5"><b>5</b>Avancée</span>
     </div>
+    <p class="rules">Chacun répond à son tour, puis vient une <b>question pour tous</b> : chaque joueur qui a la bonne réponse marque les points.</p>
     <p class="err" id="err" role="alert"></p>
     <button class="cta" type="submit">En route!</button>
   </form>
@@ -214,18 +244,19 @@ dialog p{color:var(--mute);margin:0 0 6px}
   <div class="road glass" id="road"></div>
 
   <article class="q glass" id="qcard" aria-live="polite">
-    <div class="meta"><span id="qnum"></span><span class="chip" id="qlvl"></span></div>
+    <div class="meta"><span class="turn" id="turn"></span><span class="chip" id="qlvl"></span></div>
+    <p class="qnum" id="qnum"></p>
     <h2 id="qtext"></h2>
     <div class="choices" id="choices"></div>
     <div class="ans" id="ans"><small>Réponse</small><strong id="atext"></strong></div>
     <button class="ghost reveal" type="button" id="reveal">Voir la réponse</button>
   </article>
 
-  <p class="who" id="who">Qui a trouvé en premier?</p>
+  <p class="who" id="who"></p>
   <div class="pills" id="pills"></div>
   <div class="after">
-    <button class="ghost" type="button" id="undo" hidden>Annuler le point</button>
-    <button class="ghost" type="button" id="skip">Personne · passer</button>
+    <button class="ghost" type="button" id="undo" hidden>Annuler</button>
+    <button class="next" type="button" id="validate" hidden>Valider</button>
     <button class="next" type="button" id="next" hidden>Question suivante</button>
   </div>
 </section>
@@ -243,6 +274,17 @@ dialog p{color:var(--mute);margin:0 0 6px}
 </section>
 </main>
 
+<div id="wheel" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+  <div class="wbox">
+    <h2 id="wTitle">Qui commence?</h2>
+    <div class="wwrap">
+      <svg class="wptr" viewBox="0 0 28 34" aria-hidden="true"><path d="M14 34L2 8a12 12 0 1124 0z" fill="#e2324a" stroke="#fff" stroke-width="2"/></svg>
+      <svg id="wsvg" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+    </div>
+    <p class="wres" id="wres" aria-live="polite"></p>
+    <button class="cta" type="button" id="wgo" hidden>C'est parti!</button>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 <dialog id="dlg"><div class="card glass"><h2>Quitter la partie?</h2><p>Le pointage sera perdu.</p><div class="row" style="margin-top:14px"><button class="ghost" id="dNo" type="button">Continuer</button><button class="next" id="dYes" type="button">Quitter</button></div></div></dialog>
 
@@ -251,13 +293,15 @@ dialog p{color:var(--mute);margin:0 0 6px}
 {
 const $ = id => document.getElementById(id);
 const Q = window.QUESTIONS || [];
-const COLORS = ['var(--p0)', 'var(--p1)', 'var(--p2)', 'var(--p3)'];
+const COLORS = [0, 1, 2, 3, 4, 5, 6, 7].map(k => `var(--p${k})`);
+const HEX = ['#e2324a', '#6cc6e8', '#f2c46b', '#5fd39a', '#ff8fb8', '#ff9f45', '#b9a2ff', '#eef4f6'];
+const MAXP = 8;
 const LVL = { 1: 'Facile', 3: 'Moyenne', 5: 'Avancée' };
 const KEY = 'enroute-noel-v1';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-let S = { screen: 'home', players: [], goal: 30, deck: [], pos: 0, cur: null, revealed: false, awarded: null, seen: [] };
+let S = { screen: 'home', players: [], goal: 30, deck: [], pos: 0, cur: null, revealed: false, result: null, sel: [], seen: [], first: 0, step: 0, qn: 1 };
 
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const load = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.players) S = Object.assign(S, d); } catch (e) {} };
@@ -291,6 +335,7 @@ const carSvg = c => `<svg class="car" viewBox="0 0 30 16" aria-hidden="true"><pa
 
 function drawRoad() {
   $('road').classList.toggle('duo', S.players.length > 2);
+  $('road').classList.toggle('many', S.players.length > 4);
   $('road').innerHTML = S.players.map((p, k) => {
     const pct = Math.min(100, p.score / S.goal * 100);
     return `<div class="lane" style="--c:${COLORS[k]}"><span>${esc(p.name)}</span><div class="track"><div class="fill" style="width:${pct}%"></div><div style="position:absolute;inset:0 19px">${carSvg(COLORS[k]).replace('class="car"', `class="car" style="left:${pct}%"`)}</div></div><output>${p.score}</output></div>`;
@@ -298,9 +343,18 @@ function drawRoad() {
   $('goalTxt').textContent = `Premier rendu à ${S.goal} pts`;
 }
 
+// Tour : chaque joueur à son tour, puis une question pour tous (choix de réponse)
+const N = () => S.players.length;
+const isAll = () => N() > 1 && S.step === N();
+const turnP = () => (S.first + S.step) % N();
+
 function drawQuestion() {
   const q = Q[S.cur.i];
-  $('qnum').textContent = `Question ${S.pos + 1} · ${q.t}`;
+  const all = isAll(), t = $('turn');
+  t.className = 'turn' + (all ? ' all' : '');
+  if (all) t.innerHTML = '<i></i>Question pour tous';
+  else { const k = turnP(); t.style.setProperty('--c', COLORS[k]); t.innerHTML = `<i></i>Au tour de ${esc(S.players[k].name)}`; }
+  $('qnum').textContent = `Question ${S.qn} · ${q.t}`;
   const lv = $('qlvl');
   lv.className = 'chip d' + q.d;
   lv.innerHTML = `<b>${q.d}</b>${LVL[q.d]} · ${q.d} pt${q.d > 1 ? 's' : ''}`;
@@ -314,14 +368,28 @@ function drawQuestion() {
 }
 
 function drawPills() {
-  const a = S.awarded;
-  $('pills').className = 'pills n' + S.players.length;
-  $('pills').innerHTML = S.players.map((p, k) => `<button class="pill${a === k ? ' win' : ''}" type="button" data-k="${k}" style="--c:${COLORS[k]}" ${a !== null ? 'disabled' : ''} aria-label="Donner les points à ${esc(p.name)}"><i>${esc(p.name.charAt(0).toUpperCase())}</i><span>${esc(p.name)}</span></button>`).join('');
-  const done = a !== null || S.revealed && a === 'none';
-  $('who').textContent = a === null ? 'Qui a trouvé en premier?' : a === 'none' ? 'Personne n\'a trouvé' : `Bravo ${S.players[a].name}!`;
-  $('undo').hidden = typeof a !== 'number';
-  $('skip').hidden = a !== null;
-  $('next').hidden = a === null;
+  const res = S.result, done = res !== null, pts = Q[S.cur.i].d, box = $('pills');
+  if (!isAll()) {
+    const k = turnP(), ok = done && res.length > 0;
+    box.className = 'verdict' + (done ? ' done' : '');
+    box.style.setProperty('--c', COLORS[k]);
+    box.innerHTML = `<button class="yes${ok ? ' picked' : ''}" type="button" data-v="1">Bonne réponse<small>+${pts} pt${pts > 1 ? 's' : ''} pour ${esc(S.players[k].name)}</small></button><button class="no${done && !ok ? ' picked' : ''}" type="button" data-v="0">Mauvaise réponse<small>0 pt</small></button>`;
+    $('who').textContent = !done ? `${S.players[k].name} répond, puis on révèle.` : ok ? `Bravo ${S.players[k].name}!` : 'Dommage! Ce sera pour la prochaine.';
+    $('validate').hidden = true;
+  } else {
+    box.className = 'pills n' + N() + (N() > 4 ? ' many' : '');
+    box.style.removeProperty('--c');
+    box.innerHTML = S.players.map((p, k) => {
+      const on = done ? res.includes(k) : S.sel.includes(k);
+      return `<button class="pill" type="button" data-k="${k}" style="--c:${COLORS[k]}" aria-pressed="${on}" ${done ? 'disabled' : ''} aria-label="${esc(p.name)} a la bonne réponse"><i><b>${esc(p.name.charAt(0).toUpperCase())}</b></i><span>${esc(p.name)}</span></button>`;
+    }).join('');
+    const n = S.sel.length;
+    $('who').textContent = !done ? 'Touchez chaque joueur qui a la bonne réponse.' : res.length ? `+${pts} pour ${res.map(k => S.players[k].name).join(', ')}` : 'Personne n\'a trouvé.';
+    $('validate').hidden = done;
+    $('validate').textContent = n ? `Valider · ${n} gagnant${n > 1 ? 's' : ''}` : 'Personne n\'a trouvé';
+  }
+  $('undo').hidden = !done;
+  $('next').hidden = !done;
 }
 
 function toast(txt, c) {
@@ -331,51 +399,115 @@ function toast(txt, c) {
   clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1300);
 }
 
-function award(k) {
-  if (S.awarded !== null) return;
+function applyResult(list) {
+  if (S.result !== null) return;
   const pts = Q[S.cur.i].d;
-  S.awarded = k;
-  S.players[k].score += pts;
+  S.result = list.slice();
+  list.forEach(k => S.players[k].score += pts);
   S.revealed = true;
-  toast(`+${pts} ${S.players[k].name}`, COLORS[k]);
-  A.bells(pts);
-  if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {}
+  if (list.length) {
+    toast(list.length === 1 ? `+${pts} ${S.players[list[0]].name}` : `+${pts} pour ${list.length} joueurs`, list.length === 1 ? COLORS[list[0]] : 'var(--ice)');
+    A.bells(pts);
+    if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {}
+  } else A.buzz();
   drawRoad(); drawQuestion(); save();
-  if (S.players[k].score >= S.goal) setTimeout(finish, 1200);
+  if (list.some(k => S.players[k].score >= S.goal)) setTimeout(() => { if (S.result && S.players.some(p => p.score >= S.goal)) finish(); }, 1400);
 }
 
 function undo() {
-  if (typeof S.awarded !== 'number') return;
-  S.players[S.awarded].score -= Q[S.cur.i].d;
-  S.awarded = null;
+  if (S.result === null) return;
+  const pts = Q[S.cur.i].d;
+  S.result.forEach(k => S.players[k].score -= pts);
+  S.sel = isAll() ? S.result.slice() : [];
+  S.result = null;
   drawRoad(); drawQuestion(); save();
+}
+
+// Prend la prochaine question du paquet (une question à choix si `mcq`)
+function pickQ(mcq) {
+  S.pos++;
+  if (S.pos >= S.deck.length) { S.deck = buildDeck(); S.pos = 0; }
+  if (mcq) {
+    let j = S.pos;
+    while (j < S.deck.length && !Q[S.deck[j]].c) j++;
+    if (j >= S.deck.length) { S.deck = buildDeck(); S.pos = 0; j = S.deck.findIndex(i => Q[i].c); }
+    [S.deck[S.pos], S.deck[j]] = [S.deck[j], S.deck[S.pos]];
+  }
+  S.cur = makeCur(S.deck[S.pos]);
 }
 
 function nextQ() {
   if (S.players.some(p => p.score >= S.goal)) return finish();
   S.seen.push(S.cur.i);
-  S.pos++;
-  if (S.pos >= S.deck.length) { S.deck = buildDeck(); S.pos = 0; }
-  S.cur = makeCur(S.deck[S.pos]);
-  S.revealed = false; S.awarded = null;
+  S.step = (S.step + 1) % (N() > 1 ? N() + 1 : 1);
+  pickQ(isAll());
+  S.qn++;
+  S.revealed = false; S.result = null; S.sel = [];
   drawQuestion(); save();
   scrollTo(0, 0);
 }
 
 function startGame() {
   S.players.forEach(p => p.score = 0);
-  S.deck = buildDeck(); S.pos = 0;
-  S.cur = makeCur(S.deck[0]);
-  S.revealed = false; S.awarded = null;
+  S.deck = buildDeck(); S.pos = -1;
+  S.first = 0; S.step = 0; S.qn = 1;
+  pickQ(false);
+  S.revealed = false; S.result = null; S.sel = [];
   show('game'); drawRoad(); drawQuestion(); save();
+  if (N() > 1) spin();
 }
+
+// ——— Roue : qui commence? ———
+let spinning = false;
+function wheelSvg() {
+  const n = S.players.length, a = 2 * Math.PI / n, R = 100;
+  let out = '';
+  S.players.forEach((p, k) => {
+    const a0 = k * a - Math.PI / 2, a1 = a0 + a, mid = a0 + a / 2;
+    const x0 = R * Math.cos(a0), y0 = R * Math.sin(a0), x1 = R * Math.cos(a1), y1 = R * Math.sin(a1);
+    out += `<path d="M0 0L${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 ${a > Math.PI ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${HEX[k]}" stroke="#08201b" stroke-width="2"/>`;
+    const tx = 60 * Math.cos(mid), ty = 60 * Math.sin(mid), deg = mid * 180 / Math.PI;
+    const nm = p.name.length > 9 ? p.name.slice(0, 8) + '…' : p.name;
+    out += `<text x="${tx.toFixed(2)}" y="${ty.toFixed(2)}" transform="rotate(${deg.toFixed(1)} ${tx.toFixed(2)} ${ty.toFixed(2)})" text-anchor="middle" dominant-baseline="central" font-family="Outfit,sans-serif" font-weight="700" font-size="${n > 6 ? 11 : 14}" fill="#08201b">${esc(nm)}</text>`;
+  });
+  out += '<circle r="16" fill="#08201b" stroke="#d7f0f7" stroke-width="3"/><circle r="5" fill="#e2324a"/>';
+  return `<g id="wrot">${out}</g>`;
+}
+function spin() {
+  const n = S.players.length, seg = 360 / n, w = $('wheel');
+  $('wsvg').innerHTML = wheelSvg();
+  $('wres').textContent = ''; $('wgo').hidden = true;
+  w.classList.add('on'); spinning = true;
+  const pick = Math.random() * n | 0;
+  // aiguille en haut : le centre du segment choisi doit finir à 0°
+  const target = 360 * (5 + (Math.random() * 2 | 0)) + (360 - (pick + .5) * seg) + (Math.random() - .5) * seg * .7;
+  const g = $('wrot'), t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 600 : 4200;
+  let last = 0;
+  const step = now => {
+    const t = Math.min(1, (now - t0) / dur), e = 1 - (1 - t) ** 4, ang = target * e;
+    g.setAttribute('transform', `rotate(${ang.toFixed(2)})`);
+    const idx = Math.floor(ang / seg);
+    if (idx !== last) { last = idx; A.tick(); }
+    if (t < 1) requestAnimationFrame(step);
+    else {
+      spinning = false; S.first = pick; drawQuestion(); save();
+      $('wres').textContent = `${S.players[pick].name} commence!`;
+      $('wres').style.color = HEX[pick];
+      $('wgo').hidden = false; $('wgo').focus();
+      A.bells(3);
+    }
+  };
+  requestAnimationFrame(step);
+}
+$('wgo').addEventListener('click', () => $('wheel').classList.remove('on'));
 
 function finish() {
   if (S.screen === 'end') return;
-  S.seen.push(S.cur.i);
+  if (S.cur) S.seen.push(S.cur.i);
   const order = S.players.map((p, k) => ({ ...p, k })).sort((a, b) => b.score - a.score);
   const w = order[0];
-  $('t-end').textContent = `${w.name} gagne!`;
+  const tie = order.filter(p => p.score === w.score);
+  $('t-end').textContent = tie.length > 1 ? `Égalité : ${tie.map(p => p.name).join(' et ')}!` : `${w.name} gagne!`;
   $('endTxt').textContent = `Arrivé·e en premier au réveillon avec ${w.score} points.`;
   $('rank').innerHTML = order.map((p, i) => `<li style="--c:${COLORS[p.k]}"><i>${i + 1}</i><span>${esc(p.name)}</span><output>${p.score}</output></li>`).join('');
   $('toast').classList.remove('on');
@@ -384,6 +516,19 @@ function finish() {
 }
 
 // ——— Accueil ———
+let nFields = 4;
+function drawFields(vals) {
+  vals = vals || [...document.querySelectorAll('#names input')].map(i => i.value);
+  $('names').innerHTML = Array.from({ length: nFields }, (_, k) => `<label class="field${k >= 4 ? ' x' : ''}" style="--c:${COLORS[k]}"><i></i><input id="n${k}" maxlength="14" placeholder="Joueur ${k + 1}" autocomplete="off" aria-label="Nom du joueur ${k + 1}">${k >= 4 ? `<button type="button" class="rm" data-k="${k}" aria-label="Retirer le joueur ${k + 1}">×</button>` : ''}</label>`).join('');
+  vals.forEach((v, k) => { if ($('n' + k)) $('n' + k).value = v || ''; });
+  $('addP').hidden = nFields >= MAXP;
+}
+$('addP').addEventListener('click', () => { if (nFields < MAXP) { nFields++; drawFields(); $('n' + (nFields - 1)).focus(); } });
+$('names').addEventListener('click', e => {
+  const b = e.target.closest('.rm'); if (!b) return;
+  const vals = [...document.querySelectorAll('#names input')].map(i => i.value);
+  vals.splice(+b.dataset.k, 1); nFields--; drawFields(vals);
+});
 function setGoal(v) {
   S.goal = +v;
   document.querySelectorAll('#goal button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v == v));
@@ -391,7 +536,7 @@ function setGoal(v) {
 $('goal').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setGoal(b.dataset.v); save(); } });
 $('setup').addEventListener('submit', e => {
   e.preventDefault();
-  const names = [0, 1, 2, 3].map(k => $('n' + k).value.trim()).filter(Boolean);
+  const names = [...document.querySelectorAll('#names input')].map(i => i.value.trim()).filter(Boolean);
   if (!names.length) { $('err').textContent = 'Entre au moins un nom pour partir.'; $('n0').focus(); return; }
   if (new Set(names.map(n => n.toLowerCase())).size !== names.length) { $('err').textContent = 'Chaque joueur doit avoir un nom différent.'; return; }
   $('err').textContent = '';
@@ -401,9 +546,17 @@ $('setup').addEventListener('submit', e => {
 });
 
 // ——— Partie ———
-$('pills').addEventListener('click', e => { const b = e.target.closest('.pill'); if (b && !b.disabled) award(+b.dataset.k); });
+$('pills').addEventListener('click', e => {
+  if (S.result !== null) return;
+  const v = e.target.closest('.verdict button');
+  if (v) return applyResult(v.dataset.v === '1' ? [turnP()] : []);
+  const b = e.target.closest('.pill'); if (!b || b.disabled) return;
+  const k = +b.dataset.k, i = S.sel.indexOf(k);
+  i < 0 ? S.sel.push(k) : S.sel.splice(i, 1);
+  A.tick(); drawPills(); save();
+});
+$('validate').addEventListener('click', () => applyResult(S.sel.slice().sort((a, b) => a - b)));
 $('reveal').addEventListener('click', () => { A.tick(); S.revealed = true; $('qcard').classList.add('revealed'); save(); });
-$('skip').addEventListener('click', () => { A.buzz(); S.awarded = 'none'; S.revealed = true; drawQuestion(); save(); });
 $('next').addEventListener('click', nextQ);
 $('undo').addEventListener('click', undo);
 const dlg = $('dlg');
@@ -579,8 +732,12 @@ const A = (() => {
 // ——— Reprise ———
 load();
 setGoal(S.goal);
-S.players.forEach((p, k) => { if ($('n' + k)) $('n' + k).value = p.name; });
-if (S.screen === 'game' && S.cur && Q[S.cur.i]) { show('game'); drawRoad(); drawQuestion(); }
+nFields = Math.min(MAXP, Math.max(4, S.players.length));
+drawFields(S.players.map(p => p.name));
+if (!Array.isArray(S.sel)) S.sel = [];
+if (S.result === undefined || S.awarded !== undefined) { S.result = null; delete S.awarded; }
+if (S.step >= N() + (N() > 1 ? 1 : 0)) S.step = 0;
+if (S.screen === 'game' && S.cur && Q[S.cur.i] && N()) { show('game'); drawRoad(); drawQuestion(); }
 else if (S.screen === 'end' && S.players.length) { S.screen = 'game'; finish(); }
 else show('home');
 addEventListener('pointerdown', () => { if (S.screen !== 'home') A.unlock(); }, { once: true });
